@@ -41,7 +41,7 @@ h1{font-size:27px;font-weight:400;color:#596367;padding:26px 22px;margin:0;borde
 .evaluation{text-align:center;min-width:65px;font-size:18px;font-weight:bold}
 .evaluation strong{display:block;font-size:38px;margin-top:8px}
 .notice{text-align:center;color:#888;font-size:12px;padding:30px 12px}
-.toolbar{position:sticky;bottom:0;z-index:10;background:#303b3e;color:#fff;padding:10px;display:flex;gap:7px;flex-wrap:wrap;justify-content:center}
+.toolbar{display:none !important;position:sticky;bottom:0;z-index:10;background:#303b3e;color:#fff;padding:10px;display:flex;gap:7px;flex-wrap:wrap;justify-content:center}
 button{border:1px solid #8b999c;background:#fff;color:#263437;border-radius:6px;padding:9px 12px;font-size:13px}
 button.primary{background:#31bdc9;color:white;border-color:#31bdc9}
 button span[contenteditable=true]{outline:1px dashed #fff}
@@ -73,7 +73,7 @@ button span[contenteditable=true]{outline:1px dashed #fff}
 
 <div id="content">
  <div class="breadcrumb">
-  <span class="crumb">◆ マイページ　〉　第２回共通テスト</span>
+  <span class="crumb">◆　第２回共通テスト</span>
  </div>
 
  <h1>成績確認</h1>
@@ -117,10 +117,11 @@ button span[contenteditable=true]{outline:1px dashed #fff}
   </div>
  </div>
 
- <div class="notice">個人作成の非公式ページです。実際の模試結果・公式サービスではありません。</div>
-</div>
+ <div class="notice"><br></div>
 
-<div class="toolbar" id="toolbar">
+ </div>
+
+ <div class="toolbar" id="toolbar">
  <button class="primary" id="editBtn"><span>編集モード</span></button>
  <button id="saveBtn"><span>保存</span></button>
  <button id="exportBtn"><span>JSON書き出し</span></button>
@@ -206,10 +207,5 @@ try{
 
 setEditing(false);
 </script>
- <style>
-#toolbar {
-  display: none !important;
-}
-</style>
 </body>
 </html>
