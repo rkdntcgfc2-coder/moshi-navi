@@ -1,0 +1,210 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>模試ナビ風 成績確認ページ</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#263437;font-family:"Noto Sans JP","Yu Gothic",sans-serif}
+header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:6px solid #35c4d0;box-shadow:0 3px 8px #0002}
+.group{height:42px;text-align:right;padding:9px 20px;color:#666;font-size:14px}
+.group strong{color:#1687bd;font-size:22px;margin-left:12px}
+.brand{height:72px;display:flex;align-items:center;padding:0 20px;gap:9px}
+.mark{font-size:34px;color:#35bdc9}
+.logo{font-size:30px;font-weight:900;color:#20282b;white-space:nowrap}
+.sublogo{font-size:10px;font-weight:bold;line-height:1.4}
+.menu{margin-left:auto;font-size:37px;color:#999;line-height:1}
+.breadcrumb{background:#eee;padding:30px 16px}
+.crumb{display:inline-block;background:#29b8c8;color:white;padding:13px 24px;border-radius:7px;font-size:16px}
+h1{font-size:27px;font-weight:400;color:#596367;padding:26px 22px;margin:0;border-bottom:1px solid #ddd}
+.exam{font-size:25px;padding:38px 28px;border-bottom:2px dashed #ddd}
+.table-wrap{padding:22px 20px 0;overflow-x:auto}
+.table-head,.subject{display:grid;grid-template-columns:minmax(115px,1.6fr) minmax(70px,1fr) minmax(75px,1fr) minmax(75px,1fr) minmax(75px,1fr) 45px;align-items:center;column-gap:4px}
+.table-head{min-width:590px;color:#92999b;text-align:center;padding:10px 0 16px;border-bottom:1px dashed #ccc;font-size:16px}
+.subject{min-width:590px;min-height:114px;border-bottom:2px dashed #ddd;padding:16px 0}
+.name{font-size:22px;font-weight:800;line-height:1.35;overflow-wrap:anywhere}
+.score{font-size:30px;font-weight:800;text-align:center;white-space:nowrap}
+.score small{font-size:17px;font-weight:400}
+.subscore{font-size:19px;color:#92999b;text-align:center;white-space:nowrap}
+.deviation{font-size:29px;font-weight:800;text-align:center}
+.rank{font-size:27px;font-weight:800;text-align:center}
+.dot{display:inline-block;width:17px;height:17px;border-radius:50%;margin-right:7px;vertical-align:middle}
+.orange{background:#e66b38}.blue{background:#5983ed}.yellow{background:#d6d92d}
+.cyan{background:#85d3dc}.green{background:#55b83f}.purple{background:#8959d9}
+.teal{background:#638d94}.aqua{background:#50b7c4}
+.school-area{padding:24px}
+.school{display:flex;justify-content:space-between;align-items:flex-start;padding:28px 0;border-top:2px dashed #ddd;gap:15px}
+.school-name{font-size:25px;font-weight:800;line-height:1.7}
+.school-tag{display:inline-block;background:#f47e98;color:white;border-radius:7px;padding:7px 16px;font-size:18px;margin-bottom:12px}
+.evaluation{text-align:center;min-width:65px;font-size:18px;font-weight:bold}
+.evaluation strong{display:block;font-size:38px;margin-top:8px}
+.notice{text-align:center;color:#888;font-size:12px;padding:30px 12px}
+.toolbar{position:sticky;bottom:0;z-index:10;background:#303b3e;color:#fff;padding:10px;display:flex;gap:7px;flex-wrap:wrap;justify-content:center}
+button{border:1px solid #8b999c;background:#fff;color:#263437;border-radius:6px;padding:9px 12px;font-size:13px}
+button.primary{background:#31bdc9;color:white;border-color:#31bdc9}
+button span[contenteditable=true]{outline:1px dashed #fff}
+.editing [contenteditable=true]{outline:1px dashed #ef8a50;outline-offset:2px}
+@media(max-width:600px){
+ .group{height:38px;font-size:12px}
+ .group strong{font-size:19px}
+ .brand{height:68px;padding:0 13px}
+ .logo{font-size:26px}
+ .sublogo{font-size:9px}
+ h1{font-size:25px}
+ .exam{font-size:23px;padding:34px 24px}
+ .table-wrap{padding-left:14px;padding-right:14px}
+ .school-name{font-size:22px}
+ .school{padding:24px 0}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="group"><span>河合塾グループ</span><strong>河合塾</strong></div>
+ <div class="brand">
+  <span class="mark">◉</span>
+  <span class="logo">模試ナビ</span>
+  <span class="sublogo">河合塾 全統模試<br>学習ナビゲーター</span>
+  <span class="menu">☰</span>
+ </div>
+</header>
+
+<div id="content">
+ <div class="breadcrumb">
+  <span class="crumb">◆ マイページ　〉　第２回共通テスト</span>
+ </div>
+
+ <h1>成績確認</h1>
+ <div class="exam">２６年度第２回共通テスト模試</div>
+
+ <div class="table-wrap">
+  <div class="table-head">
+   <div></div><div>成績</div><div>自己<br>採点</div><div>目標<br>得点</div><div>偏差値</div><div>学力<br>レベル</div>
+  </div>
+
+  <div class="subject"><div class="name"><i class="dot orange"></i>英　語</div><div class="score">80<small>点</small></div><div class="subscore">/ ---点</div><div class="subscore">/ ---点</div><div class="deviation">60.0</div><div class="rank">A</div></div>
+  <div class="subject"><div class="name"><i class="dot orange"></i>リスニング</div><div class="score">77<small>点</small></div><div class="subscore">/ ---点</div><div class="subscore">/ ---点</div><div class="deviation">60.8</div><div class="rank">A</div></div>
+  <div class="subject"><div class="name"><i class="dot orange"></i>英語＋L</div><div class="score">157<small>点</small></div><div class="subscore">/ ---点</div><div class="subscore">/ ---点</div><div class="deviation">60.8</div><div class="rank">A</div></div>
+  <div class="subject"><div class="name"><i class="dot blue"></i>数学①<br>(数学ⅠA)</div><div class="score">84<small>点</small></div><div class="subscore">/ ---点</div><div class="subscore">/ ---点</div><div class="deviation">72.7</div><div class="rank">S</div></div>
+  <div class="subject"><div class="name"><i class="dot blue"></i>数学②<br>(数学ⅡBC)</div><div class="score">70<small>点</small></div><div class="subscore">/ ---点</div><div class="subscore">/ ---点</div><div class="deviation">61.2</div><div class="rank">A</div></div>
+  <div class="subject"><div class="name"><i class="dot blue"></i>数学①②</div><div class="score">154<small>点</small></div><div class="subscore">/ ---点</div><div class="subscore">/ ---点</div><div class="deviation">67.0</div><div class="rank">S</div></div>
+  <div class="subject"><div class="name"><i class="dot yellow"></i>国　語</div><div class="score">117<small>点</small></div><div class="subscore">/ ---点</div><div class="subscore">/ ---点</div><div class="deviation">51.4</div><div class="rank">C</div></div>
+  <div class="subject"><div class="name"><i class="dot cyan"></i>英数国総</div><div class="score">----<small>点</small></div><div class="subscore">/ ---点</div><div class="subscore">/ ---点</div><div class="deviation">59.5</div><div class="rank">B</div></div>
+  <div class="subject"><div class="name"><i class="dot green"></i>物理</div><div class="score">72<small>点</small></div><div class="subscore">/ ---点</div><div class="subscore">/ ---点</div><div class="deviation">66.7</div><div class="rank">S</div></div>
+  <div class="subject"><div class="name"><i class="dot green"></i>化学</div><div class="score">72<small>点</small></div><div class="subscore">/ ---点</div><div class="subscore">/ ---点</div><div class="deviation">63.9</div><div class="rank">A</div></div>
+  <div class="subject"><div class="name"><i class="dot purple"></i>政治経済</div><div class="score">60<small>点</small></div><div class="subscore">/ ---点</div><div class="subscore">/ ---点</div><div class="deviation">62.9</div><div class="rank">A</div></div>
+  <div class="subject"><div class="name"><i class="dot teal"></i>情報Ⅰ</div><div class="score">68<small>点</small></div><div class="subscore">/ ---点</div><div class="subscore">/ ---点</div><div class="deviation">60.3</div><div class="rank">A</div></div>
+  <div class="subject"><div class="name"><i class="dot aqua"></i>国理６－８型</div><div class="score">700<small>点</small></div><div class="subscore">/ ---点</div><div class="subscore">/ ---点</div><div class="deviation">61.8</div><div class="rank">A</div></div>
+  <div class="subject"><div class="name"><i class="dot cyan"></i>理　系</div><div class="score">-</div><div class="subscore"></div><div class="subscore"></div><div class="deviation">64.6</div><div class="rank">A</div></div>
+ </div>
+
+ <h1>志望校成績</h1>
+ <div class="exam">２６年度第２回共通テスト模試</div>
+ <div class="school-area">
+  <div class="school">
+   <div><span class="school-tag">第1志望校</span><div class="school-name">東京大学<br>理科一類<br>前期</div></div>
+   <div class="evaluation">評価<strong>E</strong></div>
+  </div>
+  <div class="school">
+   <div><span class="school-tag">第2志望校</span><div class="school-name">東京科学大学<br>生命理工学院<br>生命理工学一前</div></div>
+   <div class="evaluation">評価<strong>C</strong></div>
+  </div>
+  <div class="school">
+   <div><span class="school-tag">第3志望校</span><div class="school-name">筑波大学<br>理工学群<br>工学システム一前</div></div>
+   <div class="evaluation">評価<strong>B</strong></div>
+  </div>
+ </div>
+
+ <div class="notice">個人作成の非公式ページです。実際の模試結果・公式サービスではありません。</div>
+</div>
+
+<div class="toolbar" id="toolbar">
+ <button class="primary" id="editBtn"><span>編集モード</span></button>
+ <button id="saveBtn"><span>保存</span></button>
+ <button id="exportBtn"><span>JSON書き出し</span></button>
+ <button id="importBtn"><span>JSON読み込み</span></button>
+ <button id="resetBtn"><span>初期状態に戻す</span></button>
+ <input type="file" id="fileInput" accept=".json,application/json" hidden>
+</div>
+
+<script>
+const content=document.getElementById("content");
+const toolbar=document.getElementById("toolbar");
+const buttons=[...toolbar.querySelectorAll("button span")];
+const editBtn=document.getElementById("editBtn");
+const KEY="mockNaviPersonalV1_B";
+let editing=false;
+
+function setEditing(value){
+ editing=value;
+ content.contentEditable=value;
+ buttons.forEach(el=>el.contentEditable=value);
+ toolbar.classList.toggle("editing",value);
+ editBtn.classList.toggle("primary",value);
+}
+
+function getData(){
+ return {
+  content:content.innerHTML,
+  buttons:buttons.map(el=>el.innerHTML)
+ };
+}
+
+function applyData(data){
+ if(!data || typeof data.content!=="string") throw new Error("データ形式が違います");
+ content.innerHTML=data.content;
+ if(Array.isArray(data.buttons)){
+  data.buttons.forEach((v,i)=>{if(buttons[i] && typeof v==="string")buttons[i].innerHTML=v});
+ }
+}
+
+editBtn.addEventListener("click",()=>setEditing(!editing));
+
+document.getElementById("saveBtn").addEventListener("click",()=>{
+ try{
+  localStorage.setItem(KEY,JSON.stringify(getData()));
+  alert("保存しました");
+ }catch(e){alert("保存できませんでした")}
+});
+
+document.getElementById("exportBtn").addEventListener("click",()=>{
+ const blob=new Blob([JSON.stringify(getData(),null,2)],{type:"application/json"});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;a.download="mock-navi-data.json";a.click();
+ URL.revokeObjectURL(url);
+});
+
+document.getElementById("importBtn").addEventListener("click",()=>{
+ document.getElementById("fileInput").click();
+});
+
+document.getElementById("fileInput").addEventListener("change",async e=>{
+ const file=e.target.files[0];
+ if(!file)return;
+ try{
+  const data=JSON.parse(await file.text());
+  applyData(data);
+  alert("読み込みました");
+ }catch(err){alert("JSONファイルを読み込めませんでした")}
+ e.target.value="";
+});
+
+document.getElementById("resetBtn").addEventListener("click",()=>{
+ if(confirm("保存データを削除して初期状態に戻しますか？")){
+  localStorage.removeItem(KEY);
+  location.reload();
+ }
+});
+
+try{
+ const saved=localStorage.getItem(KEY);
+ if(saved)applyData(JSON.parse(saved));
+}catch(e){}
+
+setEditing(false);
+</script>
+</body>
+</html>
